@@ -1,0 +1,48 @@
+# |11> <-> |02> chevron of q2 (pulsed, holds the |2>) and q1, coupler tc1_2, on the fieldlab cluster.
+# To compare with the QBS chevron (cz_chevron_notebook.py) and with the data of CQT:
+# q2 flux amplitude 0.20-0.30 V, coupler pulse -0.03 V (coupler idle -0.285 V), duration up to 300 ns.
+#
+#   export QIBOLAB_PLATFORMS=~/Code/qibolab/platforms
+#   ~/Code/qibocal/.venv/bin/qq run scripts/cqt_qpu/runcards/chevron_q2_q1.yml -o <folder> -f
+#
+# The coupler amplitude is the one of the native CZ of the pair in platforms/CQT_QPU/parameters.json
+# (the protocol does not sweep it). The coupler pulse follows the swept duration (parking: true).
+# dt: 100 ns between the end of the flux pulses and the readout, as in QBS (SETTLE_TIME).
+# duration_min 8: rectangular pulses of 8 ns or more need no waveform memory on Qblox.
+# The first action is a coarse pass to check that it runs; the second is the full grid.
+backend: qibolab
+platform: CQT_QPU
+
+targets: [[q1, q2]]
+
+actions:
+
+  - id: chevron coarse
+    operation: chevron
+    parameters:
+      nshots: 100
+      relaxation_time: 50000
+      amplitude_min: 0.20
+      amplitude_max: 0.30
+      amplitude_step: 0.01
+      duration_min: 8
+      duration_max: 300
+      duration_step: 4
+      dt: 100
+      parking: true
+      native: CZ
+
+  - id: chevron
+    operation: chevron
+    parameters:
+      nshots: 200
+      relaxation_time: 50000
+      amplitude_min: 0.20
+      amplitude_max: 0.30
+      amplitude_step: 0.002
+      duration_min: 8
+      duration_max: 300
+      duration_step: 2
+      dt: 100
+      parking: true
+      native: CZ

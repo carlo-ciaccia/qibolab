@@ -934,6 +934,37 @@
             }
         },
         "coupler": {},
-        "two_qubit": {}
+        "two_qubit": {
+            "q1-q2": {
+                "CZ": [
+                    [
+                        "q2/flux",
+                        {
+                            "kind": "pulse",
+                            "duration": 40.0,
+                            "amplitude": 0.25,
+                            "envelope": {
+                                "kind": "rectangular"
+                            },
+                            "relative_phase": 0.0,
+                            "chirp": null
+                        }
+                    ],
+                    [
+                        "coupler_tc1_2/flux",
+                        {
+                            "kind": "pulse",
+                            "duration": 40.0,
+                            "amplitude": -0.03,
+                            "envelope": {
+                                "kind": "rectangular"
+                            },
+                            "relative_phase": 0.0,
+                            "chirp": null
+                        }
+                    ]
+                ]
+            }
+        }
     }
 }
